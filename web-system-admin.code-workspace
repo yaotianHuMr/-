@@ -6,6 +6,7 @@
     }
   ],
   "settings": {
+    "task.allowAutomaticTasks": "on",
     "rest-client.environmentVariables": {
       "$shared": {
         "contentType": "application/json"

@@ -7,7 +7,8 @@ param(
     [string]$CodeExe = 'D:\软件\Microsoft VS Code\Code.exe',
     [string]$ShortcutName = 'Visual Studio Code.lnk',
     [string]$DesktopShortcutName = '后台管理系统-API.lnk',
-    [switch]$InstallRestClient
+    [switch]$InstallRestClient,
+    [switch]$Quiet
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,7 +34,12 @@ if ($codeCmd) {
 
 $CodeExe = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
 if (-not $CodeExe) {
-    throw "未找到 VS Code。请用 -CodeExe 指定 Code.exe 路径。"
+    $message = "未找到 VS Code。请用 -CodeExe 指定 Code.exe 路径。"
+    if ($Quiet) {
+        Write-Warning $message
+        exit 0
+    }
+    throw $message
 }
 
 $arguments = '"{0}" "{1}"' -f $WorkspaceFile, $ApiFile
