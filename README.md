@@ -1,5 +1,21 @@
 # web-system-admin
 
+## 在 Visual Studio Code 中调用 API
+
+本仓库已把后台 API 做成 VS Code REST Client 文件，并提供把接口写进 `Visual Studio Code.lnk` 的脚本。
+
+1. 安装推荐扩展 [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)（打开仓库时 VS Code 会提示）。
+2. 打开 `src/api/admin.http`，用 `Ctrl+Alt+E` 选择 `remote`（`http://120.53.31.103:84/api`）或 `local`（`npm run serve` 的 `/dev-api` 代理）。
+3. 点击请求上方 **Send Request**，或使用 `Ctrl+Alt+R`。
+
+在 **Windows** 上把快捷方式指向本仓库（使用你本机的 `D:\软件\Microsoft VS Code\Code.exe`）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\Create-VSCodeApiShortcut.ps1 -InstallRestClient
+```
+
+脚本会在项目根目录生成 `Visual Studio Code.lnk`，并在桌面生成 `后台管理系统-API.lnk`（避免覆盖原来的 VS Code 快捷方式）。目标仍是你的 `Code.exe`，参数会打开本仓库工作区并自动打开 `src/api/admin.http`。相对路径的仓库内快捷方式请在 Windows 上运行上述脚本后再使用，这样工作目录会指向本仓库。
+
 ## Project setup
 ```
 npm install
