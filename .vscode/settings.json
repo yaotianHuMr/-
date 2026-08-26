@@ -1,0 +1,15 @@
+{
+  "task.allowAutomaticTasks": "on",
+  "rest-client.environmentVariables": {
+    "$shared": {
+      "contentType": "application/json"
+    },
+    "remote": {
+      "baseUrl": "http://120.53.31.103:84/api"
+    },
+    "local": {
+      "baseUrl": "http://localhost:8888/dev-api"
+    }
+  },
+  "rest-client.previewResponseInUntitledDocument": false
+}

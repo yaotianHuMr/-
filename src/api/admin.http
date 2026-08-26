@@ -1,0 +1,43 @@
+@baseUrl = {{baseUrl}}
+@contentType = application/json
+
+###
+# 后台管理系统 API（VS Code REST Client）
+# 使用方式：
+#   1. 安装推荐扩展 humao.rest-client（打开本仓库时 VS Code 会提示）
+#   2. Ctrl+Alt+E 选择环境 remote（线上）或 local（npm run serve 代理）
+#   3. 点击请求上方的 Send Request，或使用 Ctrl+Alt+R
+#
+# 登录成功后会把 token 交给后续请求。请把账号密码改成你自己的。
+
+# @name login
+POST {{baseUrl}}/adminUser/login
+Content-Type: {{contentType}}
+
+{
+  "mobile": "admin",
+  "password": "123456"
+}
+
+###
+# 获取当前用户菜单 / 信息（依赖上面的 login）
+@token = {{login.response.body.data.remember_token}}
+
+# @name menuInfo
+POST {{baseUrl}}/menu/info
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{}
+
+###
+# 学院管理（页面 src/views/Student/index.vue 的占位接口，按后端实际路径调整）
+# @name collegeList
+POST {{baseUrl}}/college/list
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "page": 1,
+  "limit": 10
+}
