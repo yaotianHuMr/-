@@ -15,6 +15,14 @@ module.exports = {
           //重写路径
           ["^" + process.env.VUE_APP_BASE_API]: ""
         }
+      },
+      "/tdt-wfs": {
+        target: "https://gisserver.tianditu.gov.cn",
+        changeOrigin: true,
+        secure: true,
+        pathRewrite: {
+          "^/tdt-wfs": "/TDTService/wfs"
+        }
       }
     }
   }
