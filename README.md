@@ -27,7 +27,11 @@ https://gisserver.tianditu.gov.cn/TDTService/wfs
 ### 2. 命令行下载（推荐）
 
 ```bash
-TIANDITU_TK=你的密钥 node scripts/fetch-tianditu-rivers.js \
+# 推荐：把密钥放进 .env.local（已 gitignore），不要写进仓库
+cp .env.example .env.local
+# 编辑 .env.local，填入 TIANDITU_TK=你的密钥
+
+node scripts/fetch-tianditu-rivers.js \
   --bbox 114.0,30.4,114.8,30.8 \
   --layer HYDL \
   --name 长江 \
@@ -37,7 +41,7 @@ TIANDITU_TK=你的密钥 node scripts/fetch-tianditu-rivers.js \
 只看请求、不下载：
 
 ```bash
-TIANDITU_TK=你的密钥 node scripts/fetch-tianditu-rivers.js --print-url --bbox 114,30.4,114.8,30.8
+node scripts/fetch-tianditu-rivers.js --print-url --bbox 114,30.4,114.8,30.8
 ```
 
 手工拼 GetFeature（坐标系 EPSG:4326，bbox 为 `minLng,minLat,maxLng,maxLat`）：

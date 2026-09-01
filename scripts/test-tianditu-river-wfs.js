@@ -46,7 +46,9 @@ function testUrlBuilder() {
     maxFeatures: 20,
     nameLike: "长江"
   });
-  assert.ok(url.indexOf("https://gisserver.tianditu.gov.cn/TDTService/wfs?") === 0);
+  assert.ok(
+    url.indexOf("https://gisserver.tianditu.gov.cn/TDTService/wfs?") === 0
+  );
   assert.ok(url.indexOf("tk=abc123") !== -1);
   assert.ok(url.indexOf("typeName=HYDL") !== -1);
   assert.ok(url.indexOf("bbox=114%2C30.4%2C114.8%2C30.8") !== -1);
@@ -88,7 +90,10 @@ function testGeoJsonPassthrough() {
         properties: { NAME: "汉江" },
         geometry: {
           type: "LineString",
-          coordinates: [[114.1, 30.6], [114.2, 30.61]]
+          coordinates: [
+            [114.1, 30.6],
+            [114.2, 30.61]
+          ]
         }
       }
     ]
@@ -99,7 +104,7 @@ function testGeoJsonPassthrough() {
 
 function testException() {
   var xml =
-    '<ServiceExceptionReport><ServiceException>tk invalid</ServiceException></ServiceExceptionReport>';
+    "<ServiceExceptionReport><ServiceException>tk invalid</ServiceException></ServiceExceptionReport>";
   var threw = false;
   try {
     lib.convertWfsToGeoJSON(xml);
@@ -111,7 +116,8 @@ function testException() {
 }
 
 function testWafHtml() {
-  var html = "<!DOCTYPE html><html><body>您的请求疑似攻击行为！CloudWAF</body></html>";
+  var html =
+    "<!DOCTYPE html><html><body>您的请求疑似攻击行为！CloudWAF</body></html>";
   var threw = false;
   try {
     lib.convertWfsToGeoJSON(html);
@@ -122,10 +128,19 @@ function testWafHtml() {
   assert.ok(threw);
 }
 
+function testMaskTk() {
+  var masked = lib.maskTkInUrl(
+    "https://gisserver.tianditu.gov.cn/TDTService/wfs?tk=secret123&typeName=HYDL"
+  );
+  assert.ok(masked.indexOf("secret123") === -1);
+  assert.ok(masked.indexOf("tk=***") !== -1);
+}
+
 testUrlBuilder();
 testRejectEmptyTk();
 testGmlConvert();
 testGeoJsonPassthrough();
 testException();
 testWafHtml();
+testMaskTk();
 console.log("tianditu river wfs tests passed");

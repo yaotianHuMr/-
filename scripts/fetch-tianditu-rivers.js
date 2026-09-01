@@ -13,6 +13,28 @@ var http = require("http");
 var path = require("path");
 var lib = require("../src/utils/tiandituRiverWfs");
 
+function loadEnvFile(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  var lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].trim();
+    if (!line || line.charAt(0) === "#") continue;
+    var idx = line.indexOf("=");
+    if (idx === -1) continue;
+    var key = line.slice(0, idx).trim();
+    var val = line.slice(idx + 1).trim();
+    if (
+      (val.charAt(0) === '"' && val.charAt(val.length - 1) === '"') ||
+      (val.charAt(0) === "'" && val.charAt(val.length - 1) === "'")
+    ) {
+      val = val.slice(1, -1);
+    }
+    if (!process.env[key]) process.env[key] = val;
+  }
+}
+
+loadEnvFile(path.join(__dirname, "..", ".env.local"));
+
 function printHelp() {
   console.log(
     [
@@ -121,14 +143,16 @@ function tryFormats(options) {
       var url = lib.buildWfsGetFeatureUrl(
         Object.assign({}, options, { outputFormat: format })
       );
-      return requestText(url).then(function(text) {
-        result = {
-          url: url,
-          geojson: lib.convertWfsToGeoJSON(text)
-        };
-      }).catch(function(err) {
-        lastError = err;
-      });
+      return requestText(url)
+        .then(function(text) {
+          result = {
+            url: url,
+            geojson: lib.convertWfsToGeoJSON(text)
+          };
+        })
+        .catch(function(err) {
+          lastError = err;
+        });
     });
   });
 
@@ -168,11 +192,7 @@ function main() {
       var outPath = path.resolve(process.cwd(), args.out);
       fs.writeFileSync(outPath, json, "utf8");
       console.error(
-        "已写入 " +
-          outPath +
-          "，要素 " +
-          result.geojson.features.length +
-          " 个"
+        "已写入 " + outPath + "，要素 " + result.geojson.features.length + " 个"
       );
     } else {
       process.stdout.write(json + "\n");

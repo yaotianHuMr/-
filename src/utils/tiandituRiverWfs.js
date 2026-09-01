@@ -452,6 +452,10 @@ function emptyFeatureCollection() {
   return { type: "FeatureCollection", features: [] };
 }
 
+function maskTkInUrl(url) {
+  return String(url).replace(/([?&]tk=)[^&]*/i, "$1***");
+}
+
 module.exports = {
   WFS_ENDPOINT: WFS_ENDPOINT,
   RIVER_LAYERS: RIVER_LAYERS,
@@ -460,5 +464,6 @@ module.exports = {
   parseBbox: parseBbox,
   convertWfsToGeoJSON: convertWfsToGeoJSON,
   gmlToGeoJSON: gmlToGeoJSON,
-  emptyFeatureCollection: emptyFeatureCollection
+  emptyFeatureCollection: emptyFeatureCollection,
+  maskTkInUrl: maskTkInUrl
 };

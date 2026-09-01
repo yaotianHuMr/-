@@ -110,7 +110,7 @@
 
       <el-alert
         v-if="requestUrl"
-        :title="'当前 WFS 请求：' + requestUrl"
+        :title="'当前 WFS 请求：' + displayRequestUrl"
         type="success"
         :closable="false"
         class="mb-16 url-alert"
@@ -195,6 +195,7 @@ import riverWfs from "@/utils/tiandituRiverWfs";
 var RIVER_LAYERS = riverWfs.RIVER_LAYERS;
 var convertWfsToGeoJSON = riverWfs.convertWfsToGeoJSON;
 var emptyFeatureCollection = riverWfs.emptyFeatureCollection;
+var maskTkInUrl = riverWfs.maskTkInUrl;
 
 var SAMPLE_GML = [
   '<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs" xmlns:gml="http://www.opengis.net/gml">',
@@ -231,6 +232,9 @@ export default {
   computed: {
     prettyJson: function() {
       return JSON.stringify(this.geojson, null, 2);
+    },
+    displayRequestUrl: function() {
+      return maskTkInUrl(this.requestUrl);
     },
     svgPaths: function() {
       return this.buildSvgPaths(this.geojson);
