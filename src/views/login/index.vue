@@ -33,6 +33,9 @@
             style="width: 100%"
             >提交</el-button
           >
+          <div style="margin-top: 12px; text-align: center">
+            <router-link to="/rivers">天地图河流 GeoJSON 工具</router-link>
+          </div>
         </el-form-item>
       </el-form>
     </div>
@@ -60,17 +63,15 @@ export default {
     return {
       loginForm: {
         mobile: "admin",
-        password: "123456",
+        password: "123456"
       },
       rules: {
         mobile: [
           { required: true, message: "请输入账号", trigger: "blur" },
-          { min: 3, max: 5, message: "长度在 3 到 8 个字符", trigger: "blur" },
+          { min: 3, max: 5, message: "长度在 3 到 8 个字符", trigger: "blur" }
         ],
-        password: [
-          { required: true, validator: validatePass, trigger: "blur" },
-        ],
-      },
+        password: [{ required: true, validator: validatePass, trigger: "blur" }]
+      }
     };
   },
   // 计算属性
@@ -81,7 +82,7 @@ export default {
   methods: {
     //  提交登录
     submitForm(loginForm) {
-      this.$refs[loginForm].validate(async (valid) => {
+      this.$refs[loginForm].validate(async valid => {
         if (valid) {
           let result = await userLogin(
             this.loginForm.mobile,
@@ -104,7 +105,7 @@ export default {
           return false;
         }
       });
-    },
+    }
   },
   // 以下是生命周期钩子   注：没用到的钩子请自行删除
   /**
@@ -150,9 +151,9 @@ export default {
    * Vue 实例销毁后调用。调用后，Vue 实例指示的所有东西都会解绑定，
    * 所有的事件监听器会被移除，所有的子实例也会被销毁。
    */
-  destroyed() {},
+  destroyed() {}
 };
-</script> 
+</script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <!--使用了scoped属性之后，父组件的style样式将不会渗透到子组件中，-->
