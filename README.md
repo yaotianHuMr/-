@@ -50,7 +50,7 @@ https://gisserver.tianditu.gov.cn/TDTService/wfs?tk=你的密钥&service=WFS&ver
 
 ### 3. 页面工具
 
-开发服务器启动后打开 `/rivers`（登录页也有入口）。填写 `tk` 和范围即可预览并下载。开发环境会把 `/tdt-wfs` 代理到天地图，避免浏览器跨域。
+开发服务器启动后打开 `http://localhost:8888/#/rivers`（登录页也有入口）。填写 `tk` 和范围即可预览并下载。开发环境会把 `/tdt-wfs` 代理到天地图，避免浏览器跨域。
 
 ### 4. 用 QGIS 导出
 
